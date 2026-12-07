@@ -1,0 +1,42 @@
+# The Last Season · Living Game Design Document
+
+Version 0.1 · December 7, 2026 · Day Zero
+
+## Creative foundation
+
+New Mexico, 1989. Norman, a military veteran in his early 50s and a retired Forest Service lookout, returns for one final season on a remote ridge. He reads plants, terrain, weather and signs of wildlife with the ease of long practice. Hunting and fishing are part of his background. The game has no combat.
+
+The Last Season is a first-person psychological and cosmic horror game in a small, interconnected wilderness. Begin with the beauty of the forest and the pleasure of doing familiar work well. The player should learn the real place before it starts to behave differently. Use stylized realism: recognizable ponderosa silhouettes, dry soil and exposed rock, natural proportions, period analog equipment and clear horizons.
+
+One recurring radio companion gives Norman someone to look forward to hearing. Later, their knowledge, phrasing and memory leave him wondering whether the voice is a person or the forest's imitation. Creatures are rare, brief and ambiguous. Encounters serve observation and doubt.
+
+## Player rhythm
+
+- Start each day with intelligible lookout duties. Survey the horizon, consult the map, log an observation or check something along a known route.
+- Use objectives and deliberate rest or shift transitions to move between day, dusk and night. Players can linger between required beats.
+- Let the player learn a route, a room and a horizon through repeat visits. Change a detail after the baseline has become familiar.
+- Make Norman's expertise visible in what he notices and how he interprets it. Keep the world navigable through recognizable landmarks and practical observation.
+
+## Anomalies and mystery
+
+Space and time distort as an intelligence learns to reconstruct the world. Its imperfect copies suggest observation and revision. Keep its nature, motive and grasp of human behavior ambiguous.
+
+| Baseline | Later variation |
+| --- | --- |
+| A trail leads back to a known junction | The same section repeats indefinitely until the authored exit condition |
+| The moon and stars look ordinary | The moon or stars appear impossibly large |
+| The horizon teaches the local directions | Sunrise appears on the wrong side of the ridge |
+| One mug sits by Norman's radio | A second mug appears in the familiar arrangement |
+| The wall map depicts the local ridge | The map depicts a completely different area |
+
+Reveal a few discrepancies at a time. Tie essential clues to authored beats. Use controlled variation for incidental details after the player has seen their normal versions.
+
+## Day Zero
+
+Arrive on a winding path through a small ponderosa stand. Walk uphill at sunset, find the lookout, climb the stairs and step into the furnished cab. Inspect the desk log to complete the arrival objective. Keep exploration open after completion. Place one mug, a local wall map and a period radio in the cab as visual anchors.
+
+The sunset is held at a fixed time for this milestone. Use original procedural geometry and placeholder furnishings. Production horror, anomalies, voice, creatures and complex inventory belong after the baseline playtest.
+
+## Decisions to revisit
+
+The specific district, season dates, radio contact's identity, final chapter count and ending remain open. Day Zero uses a fictional ridge and an arrival log as provisional framing. Update this document when a playtest or creative decision changes the baseline.
