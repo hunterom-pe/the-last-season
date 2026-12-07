@@ -1,29 +1,63 @@
 extends Node3D
 
-const START := Vector2(-4.4, 35.0)
+const TRAILHEAD := Vector2(-4.4, 35.0)
+const CAB_START := Vector3(0.35, 8.22, -9.50)
+const DAY_ONE_SCENE := "res://scenes/day_one.tscn"
 const Ridge = preload("res://scripts/ridge.gd")
+const LookoutShift = preload("res://scripts/lookout_shift.gd")
+
+@export_range(0, 1) var day := 0
 
 @onready var player = $Player
 @onready var hud = $ArrivalHUD
+@onready var sky = $Sunset
+
+var shift: LookoutShift
 
 
 func _ready() -> void:
+	shift = LookoutShift.new(day)
 	player.restart_requested.connect(_restart)
-	player.log_inspected.connect(hud.complete_arrival)
-	player.interaction_target_changed.connect(hud.show_interaction)
-	_return_to_trailhead()
+	player.target_changed.connect(_show_target)
+	player.interacted.connect(_interact)
+	hud.set_day(day)
+	_restart()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if day == 0 and shift.is_complete() and event.is_action_pressed("next_day"):
+		get_tree().change_scene_to_file(DAY_ONE_SCENE)
 
 
 func _physics_process(_delta: float) -> void:
 	if player.position.y < -18.0 or Vector2(player.position.x, player.position.z).length() > 85.0:
-		_return_to_trailhead()
+		_reset_position()
 
 
-func _return_to_trailhead() -> void:
-	player.reset_at(Vector3(START.x, Ridge.height_at(START.x, START.y) + 0.12, START.y))
+func _reset_position() -> void:
+	if day == 1:
+		player.reset_at(CAB_START, PI)
+		return
+	var height := Ridge.height_at(TRAILHEAD.x, TRAILHEAD.y)
+	player.reset_at(Vector3(TRAILHEAD.x, height + 0.12, TRAILHEAD.y), -0.12)
 
 
 func _restart() -> void:
-	player.inspection_complete = false
-	hud.reset_objective()
-	_return_to_trailhead()
+	shift.restart()
+	sky.set_opening_light(day)
+	_reset_position()
+	hud.set_step(shift.current())
+	_show_target(&"")
+
+
+func _show_target(target: StringName) -> void:
+	hud.show_interaction(shift.current()["action"] if shift.matches(target) else "")
+
+
+func _interact(target: StringName) -> void:
+	if not shift.advance(target):
+		return
+	hud.set_step(shift.current())
+	_show_target(target)
+	if day == 1 and shift.is_complete():
+		sky.settle_into_dusk()

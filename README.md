@@ -1,12 +1,12 @@
-# The Last Season · Day Zero
+# The Last Season
 
-New Mexico, 1989. Norman returns for one last season as a Forest Service lookout. Follow the trail through the ponderosas, climb the lookout stairs and sign the arrival log at the desk.
+New Mexico, 1989. Norman returns for one last season as a Forest Service lookout. Follow the trail through the ponderosas, climb the lookout stairs and sign the arrival log at the desk. Day One follows with a normal lookout shift on the same ridge.
 
 ## Run on macOS
 
 1. Open the Godot 4.6 Standard Project Manager, choose **Import**, and select this folder's `project.godot`.
 2. Open the project, run the main scene with **F5**, and click inside the game window to begin. Procedural scenery is built when the scene starts.
-3. Walk to the tower, enter the cab and aim at the logbook until the prompt appears. Press **E** to sign it.
+3. Walk to the tower, enter the cab and aim at the logbook until the prompt appears. Press **E** to sign it, then **N** to begin Day One. Follow the new objectives from the front deck to the radio and back to the log. Closing the shift brings on dusk.
 
 A workspace-local copy of Godot 4.6.3 Standard was used for validation. From this project directory, run it with:
 
@@ -24,15 +24,16 @@ The project uses the Compatibility renderer and has no asset downloads or add-on
 | W, A, S, D | Walk |
 | Mouse | Look |
 | Shift | Move faster |
-| E | Sign the log when prompted |
-| R | Restart Day Zero while the mouse is captured |
+| E | Use the object in the interaction prompt |
+| N | Begin Day One after signing the arrival log |
+| R | Restart the current day while the mouse is captured |
 | Escape | Release the mouse |
 
 ## Project files
 
 - [Living Game Design Document](docs/GAME_DESIGN.md)
 - [Technical plan and acceptance criteria](docs/IMPLEMENTATION.md)
-- `scenes/day_zero.tscn` composes the terrain, tower, player, sunset and objective.
-- `scripts/` contains the player controller and deterministic world builders.
+- `scenes/day_zero.tscn` composes the ridge, tower, player and HUD. `scenes/day_one.tscn` reuses that layout for the first shift.
+- `scripts/lookout_shift.gd` defines the objective order and on-screen dialogue. `scripts/sunset.gd` applies the opening light and dusk transition.
 
-The Day Zero sunset is fixed. The cab includes a silent radio, one mug and a local map. The implementation plan covers objective-driven shifts and the later anomaly system.
+The Day Zero sunset is fixed. Day One introduces one text-only radio companion and begins in daylight. The cab has one mug and a local map in both scenes.

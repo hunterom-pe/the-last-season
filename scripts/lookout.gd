@@ -20,6 +20,7 @@ func _ready() -> void:
 	_build_stairs()
 	_build_cab()
 	_furnish()
+	_build_survey_station()
 
 
 func _build_frame() -> void:
@@ -126,17 +127,7 @@ func _furnish() -> void:
 
 	var log_at := desk + Vector3(0.18, 0.073, 0.12)
 	_box(Vector3(0.47, 0.030, 0.32), log_at, paper)
-	var target := Area3D.new()
-	target.position = log_at + Vector3.UP * 0.065
-	target.collision_layer = 4
-	target.collision_mask = 0
-	target.add_to_group("arrival_log")
-	var hitbox := BoxShape3D.new()
-	hitbox.size = Vector3(0.54, 0.15, 0.38)
-	var collider := CollisionShape3D.new()
-	collider.shape = hitbox
-	target.add_child(collider)
-	add_child(target)
+	_add_target(&"log", log_at + Vector3.UP * 0.065, Vector3(0.54, 0.15, 0.38))
 	var ink := _text("ARRIVAL LOG", log_at + Vector3(0, 0.017, -0.053), 35, 0.0011, Color("#534639"))
 	ink.rotation.x = -PI / 2.0
 	for i in 5:
@@ -148,6 +139,8 @@ func _furnish() -> void:
 	for i in 5:
 		_box(Vector3(0.13, 0.008, 0.018), radio + Vector3(0.13, -0.064 + i * 0.03, 0.148), timber)
 	_box(Vector3(0.015, 0.57, 0.015), radio + Vector3(-0.18, 0.38, -0.1), metal)
+
+	_add_target(&"radio", radio, Vector3(0.59, 0.31, 0.40))
 
 	var mug := desk + Vector3(0.79, 0.11, 0.07)
 	var enamel := Geometry.material(Color("#e0d9bd"))
@@ -161,6 +154,7 @@ func _furnish() -> void:
 
 	var map_at := Vector3(1.43, DECK + 1.66, -2.31)
 	_box(Vector3(1.06, 0.71, 0.02), map_at, timber)
+	_add_target(&"map", map_at, Vector3(1.06, 0.71, 0.11))
 	_box(Vector3(0.98, 0.63, 0.012), map_at + Vector3.FORWARD * -0.016, paper)
 	_text("RIDGE & SOUTH APPROACH", map_at + Vector3(0, 0.22, 0.025), 36, 0.0014, Color("#453926"))
 	for contour in 5:
@@ -178,6 +172,32 @@ func _furnish() -> void:
 	for x in [-1.86, -1.50]:
 		for z in [-1.08, -0.77]:
 			_box(Vector3(0.06, 0.46, 0.06), Vector3(x, DECK + 0.23, z), timber, true)
+
+
+func _build_survey_station() -> void:
+	var top := Vector3(-1.86, DECK + 1.12, DECK_FRONT - 0.16)
+	_box(Vector3(0.10, 1.10, 0.12), top - Vector3.UP * 0.56, timber, true)
+	var card := _box(Vector3(0.56, 0.042, 0.25), top, metal, true)
+	card.rotation.x = -0.19
+	var label := _text("SOUTH RIDGE", top + Vector3.UP * 0.026, 45, 0.00145, Color("#f0dbb5"))
+	label.rotation = Vector3(-PI / 2.0 - 0.19, 0, 0)
+	label.rotate_object_local(Vector3.BACK, PI)
+	_add_target(&"survey", top + Vector3.UP * 0.035, Vector3(0.65, 0.16, 0.34))
+
+
+func _add_target(id: StringName, at: Vector3, size: Vector3) -> void:
+	var target := Area3D.new()
+	target.name = String(id).capitalize() + "Target"
+	target.position = at
+	target.collision_layer = 4
+	target.collision_mask = 0
+	target.set_meta(&"lookout_target", id)
+	var hitbox := BoxShape3D.new()
+	hitbox.size = size
+	var collider := CollisionShape3D.new()
+	collider.shape = hitbox
+	target.add_child(collider)
+	add_child(target)
 
 
 func _railing(start: Vector3, finish: Vector3, spans: int) -> void:

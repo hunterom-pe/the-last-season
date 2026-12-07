@@ -1,6 +1,6 @@
 # The Last Season · Living Game Design Document
 
-Version 0.1 · December 7, 2026 · Day Zero
+Version 0.2 · December 7, 2026 · Day One vertical slice
 
 ## Creative foundation
 
@@ -36,6 +36,12 @@ Reveal a few discrepancies at a time. Tie essential clues to authored beats. Use
 Arrive on a winding path through a small ponderosa stand. Walk uphill at sunset, find the lookout, climb the stairs and step into the furnished cab. Inspect the desk log to complete the arrival objective. Keep exploration open after completion. Place one mug, a local wall map and a period radio in the cab as visual anchors.
 
 The sunset is held at a fixed time for this milestone. Use original procedural geometry and placeholder furnishings. Production horror, anomalies, voice, creatures and complex inventory belong after the baseline playtest.
+
+## Day One
+
+Start in the cab with the ridge in daylight. Survey the south ridge from the front deck, confirm the bearing on the wall map, and write a short observation in the log. Check in with the neighboring lookout by radio, then close the shift in the log to advance to dusk. The familiarity of the exchange gives Norman something human to return to and establishes what an ordinary shift feels like.
+
+The radio exchange is text-only. The character's name and the exact survey geography remain open. The player can repeat the shift or linger on the ridge after darkening. The one-mug arrangement remains the ordinary baseline for a later anomaly.
 
 ## Decisions to revisit
 

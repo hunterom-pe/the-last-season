@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
-signal interaction_target_changed(available: bool)
-signal log_inspected
+signal target_changed(target: StringName)
+signal interacted(target: StringName)
 signal restart_requested
 
 const WALK_SPEED := 3.6
@@ -10,8 +10,7 @@ const MOUSE_SENSITIVITY := 0.0022
 
 @onready var camera: Camera3D = $Camera3D
 @onready var interaction_ray: RayCast3D = $Camera3D/InteractionRay
-var can_inspect := false
-var inspection_complete := false
+var aimed_target: StringName
 var accept_look_after := 0
 
 
@@ -37,9 +36,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		)
 	if event.is_action_pressed("restart"):
 		restart_requested.emit()
-	if event.is_action_pressed("interact") and _sees_log() and not inspection_complete:
-		inspection_complete = true
-		log_inspected.emit()
+	if event.is_action_pressed("interact"):
+		interacted.emit(_target_under_cursor())
 
 
 func _physics_process(delta: float) -> void:
@@ -55,23 +53,24 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	move_and_slide()
 
-	var target_available := (
-		Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not inspection_complete and _sees_log()
-	)
-	if can_inspect != target_available:
-		can_inspect = target_available
-		interaction_target_changed.emit(can_inspect)
+	var target: StringName
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		target = _target_under_cursor()
+	if aimed_target != target:
+		aimed_target = target
+		target_changed.emit(target)
 
 
-func _sees_log() -> bool:
+func _target_under_cursor() -> StringName:
 	interaction_ray.force_raycast_update()
 	var target := interaction_ray.get_collider() as Area3D
-	return target != null and target.is_in_group("arrival_log")
+	return target.get_meta(&"lookout_target", &"") if target != null else &""
 
 
-func reset_at(start: Vector3) -> void:
+func reset_at(start: Vector3, heading: float) -> void:
 	position = start
 	velocity = Vector3.ZERO
-	rotation = Vector3(0, -0.12, 0)
+	rotation = Vector3(0, heading, 0)
 	camera.rotation = Vector3(-0.025, 0, 0)
+	aimed_target = &""
 	reset_physics_interpolation()

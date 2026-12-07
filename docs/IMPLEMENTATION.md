@@ -1,6 +1,6 @@
 # The Last Season · Technical Implementation Plan
 
-Version 0.1 · December 7, 2026
+Version 0.2 · December 7, 2026
 
 ## Day Zero
 
@@ -24,10 +24,18 @@ Use Godot 4.x Standard, GDScript and the Compatibility renderer for an initial m
 - Identify the tower and path through warm sunset light. See the wooded ridge and distant silhouettes from the lookout. Judge legibility and movement feel in a human playtest.
 - Restart the run and see the same normal baseline, including one mug, a local wall map, a silent radio and fixed sunset.
 
+## Day One slice
+
+The Day One scene inherits the Day Zero world layout. The day controller owns shift progress, the player reports the interaction target under its camera ray, and scene targets use stable IDs. The shift supplies objective text, the active target, and the dialogue displayed by the HUD. The environment applies each day's opening lighting and tweens from daylight to dusk after the shift ends.
+
+- **Progression.** Complete the Day Zero log and press N. Day One starts inside the same cab in daylight.
+- **Objectives.** Survey the horizon from the marked front-deck station, read the wall map, record the observation, exchange text over the desk radio, and close the log. Interacting with an out-of-order object leaves progress unchanged.
+- **Time and replay.** Closing the log advances the scene to dusk. Restart restores the current day's opening position, objective, and lighting, including during the dusk transition.
+
 ## Subsequent milestones
 
 1. Tune the path, scale, traversal and sightlines from a Day Zero playtest. Replace placeholders selectively.
-2. Introduce typed objective and shift state. Advance time from authored objectives or deliberate rest. Put lighting presets under an environment controller and track learned landmarks.
+2. Extend the Day One objective sequence into repeatable day and night shifts. Advance time from authored objectives or deliberate rest and track learned landmarks.
 3. Add a first small anomaly sequence and verify that a reproducible seed, checkpoint replay and exit route agree.
 4. Develop radio dialogue, night atmosphere and rare sightings once the day-to-night loop works. Add inventory only if objectives require it.
 

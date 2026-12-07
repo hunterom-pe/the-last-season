@@ -1,9 +1,13 @@
 extends CanvasLayer
 
+var day_label: Label
 var objective: Label
 var prompt: Label
 var crosshair: ColorRect
 var controls: Label
+var note_panel: PanelContainer
+var note: Label
+var continue_label: Label
 
 
 func _ready() -> void:
@@ -15,14 +19,14 @@ func _ready() -> void:
 	var arrival := ColorRect.new()
 	arrival.color = Color("#181d1be8")
 	arrival.position = Vector2(30, 30)
-	arrival.size = Vector2(341, 99)
+	arrival.size = Vector2(430, 99)
 	arrival.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layout.add_child(arrival)
 
 	var title := _label(arrival, "THE LAST SEASON", 15, Color("#e5c38e"))
 	title.position = Vector2(16, 11)
-	var place := _label(arrival, "DAY ZERO  /  NEW MEXICO, 1989", 11, Color("#c3c3b5"))
-	place.position = Vector2(16, 34)
+	day_label = _label(arrival, "", 11, Color("#c3c3b5"))
+	day_label.position = Vector2(16, 34)
 	objective = _label(arrival, "", 16, Color("#ffefdb"))
 	objective.position = Vector2(16, 62)
 
@@ -41,10 +45,36 @@ func _ready() -> void:
 	crosshair.offset_right = 1.5
 	crosshair.offset_top = -1.5
 	crosshair.offset_bottom = 1.5
-	prompt = _label(layout, "E   Sign the arrival log", 17, Color("#fff1cf"))
+
+	prompt = _label(layout, "", 17, Color("#fff1cf"))
+	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	prompt.position.y += 29.0
-	reset_objective()
+	prompt.offset_left = -225.0
+	prompt.offset_right = 225.0
+	prompt.offset_top = 29.0
+	prompt.offset_bottom = 58.0
+
+	continue_label = _label(arrival, "", 15, Color("#ffefdb"))
+	continue_label.position = Vector2(16, 96)
+
+	note_panel = PanelContainer.new()
+	note_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layout.add_child(note_panel)
+	note_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	note_panel.offset_left = 30
+	note_panel.offset_right = 535
+	note_panel.offset_top = -211
+	note_panel.offset_bottom = -54
+	var note_style := StyleBoxFlat.new()
+	note_style.bg_color = Color("#181d1be8")
+	note_style.content_margin_left = 16
+	note_style.content_margin_right = 16
+	note_panel.add_theme_stylebox_override("panel", note_style)
+	note = _label(note_panel, "", 16, Color("#ffefdb"))
+	note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note_panel.hide()
+	prompt.hide()
 
 
 func _process(_delta: float) -> void:
@@ -56,18 +86,23 @@ func _process(_delta: float) -> void:
 		controls.text = "Click the game window to walk and look around"
 
 
-func complete_arrival() -> void:
-	objective.text = "Arrival logged. The ridge is yours."
-	show_interaction(false)
+func set_day(day: int) -> void:
+	day_label.text = ("DAY ZERO" if day == 0 else "DAY ONE") + "  /  NEW MEXICO, 1989"
 
 
-func reset_objective() -> void:
-	objective.text = "Reach the lookout and sign the log."
-	show_interaction(false)
+func set_step(step: Dictionary) -> void:
+	objective.text = step["objective"]
+	continue_label.text = step.get("next", "")
+	continue_label.visible = not continue_label.text.is_empty()
+	var arrival := objective.get_parent() as ColorRect
+	arrival.size.y = 134 if continue_label.visible else 99
+	note.text = step.get("note", "")
+	note_panel.visible = not note.text.is_empty()
 
 
-func show_interaction(available: bool) -> void:
-	prompt.visible = available
+func show_interaction(action: String) -> void:
+	prompt.text = "E   " + action
+	prompt.visible = not action.is_empty()
 
 
 func _label(parent: Control, value: String, font_size: int, color: Color) -> Label:
