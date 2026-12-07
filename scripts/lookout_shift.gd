@@ -54,12 +54,49 @@ const DAY_ONE := [
 	},
 ]
 
+const DAY_TWO := [
+	{
+		"target": &"radio",
+		"objective": "Pick up the morning call on the desk radio.",
+		"action": "Answer the radio",
+	},
+	{
+		"target": &"survey",
+		"objective": "Sight the south saddle from the front deck.",
+		"action": "Take the saddle bearing",
+		"note": "Lookout over radio\nNorman, could you confirm the bearing to that saddle you cleared yesterday?",
+	},
+	{
+		"target": &"map",
+		"objective": "Check the bearing against the wall map.",
+		"action": "Read the district sheet",
+		"note": "Norman\nOne eighty-four. Same notch in the trees.",
+	},
+	{
+		"target": &"radio",
+		"objective": "Report the bearing to the other lookout.",
+		"action": "Report the bearing",
+		"note": "Norman\nSalitral Basin. I worked there one summer. You could see clear across that salt flat.",
+	},
+	{
+		"target": &"log",
+		"objective": "Enter the bearing in the desk log.",
+		"action": "Record the bearing and sheet number",
+		"note": "Norman\nOne eighty-four from the tower. That's by sight.\n\nLookout over radio\nCopy one eighty-four. Much obliged, Norman.",
+	},
+	{
+		"objective": "Bearing logged. Morning call complete.",
+		"action": "",
+		"note": "Lookout log\nSouth saddle, 184°. Wall sheet 17-B. Check the district index on the next supply run.",
+	},
+]
+
 var steps: Array
 var index := 0
 
 
 func _init(day: int) -> void:
-	steps = DAY_ZERO if day == 0 else DAY_ONE
+	steps = [DAY_ZERO, DAY_ONE, DAY_TWO][day]
 
 
 func current() -> Dictionary:

@@ -1,6 +1,6 @@
 # The Last Season · Living Game Design Document
 
-Version 0.3 · December 7, 2026 · Day One evening round
+Version 0.4 · December 7, 2026 · Day Two morning call
 
 ## Creative foundation
 
@@ -42,6 +42,12 @@ The sunset is held at a fixed time for this milestone. Use original procedural g
 Start in the cab with the ridge in daylight. Survey the south ridge from the front deck, confirm the bearing on the wall map, and write a short observation in the log. Check in with the neighboring lookout by radio, then close the shift in the log to advance to dusk. The familiarity of the exchange gives Norman something human to return to and establishes what an ordinary shift feels like.
 
 The radio exchange is text-only. The character's name and the exact survey geography remain open. The player can repeat the shift or linger on the ridge after darkening. Norman makes one last weather check from the front deck. When the desk is out of sight, a second enamel mug appears beside his. The evening ends quietly enough for a player to walk past both mugs without noticing.
+
+## Day Two
+
+Both mugs are on the desk when the neighboring lookout calls. Norman takes a bearing on yesterday's south saddle from the deck, then checks the district sheet. The ridge outside is familiar. The paper shows Salitral Basin, a salt flat he remembers working years ago. He can give the companion a reliable sight bearing and leave the discrepancy in his log. The partner's ordinary reply leaves the interpretation to the player.
+
+The wall map begins each Day Two run with the local ridge sheet. The first call enables the change. Let the player see the basin sheet only after the entire frame has left view.
 
 ## Decisions to revisit
 

@@ -1,6 +1,6 @@
 # The Last Season · Technical Implementation Plan
 
-Version 0.3 · December 7, 2026
+Version 0.4 · December 7, 2026
 
 ## Day Zero
 
@@ -38,11 +38,19 @@ Closing the shift starts the dusk transition and prompts one last weather check.
 
 Run `godot --headless --path . --script res://tests/evening_round.gd` from the project directory. The regression covers Day Zero, premature deck visits, a desk at the edge of the screen, repeated visits, and restarting before and after the change.
 
+## Day Two morning call
+
+Press N when prompted after the evening round, or run `scenes/day_two.tscn` directly. Both routes open in daylight with two mugs and the local district sheet. Check the map early, answer the radio, sight the saddle at the survey plate, check the map, report the bearing, and enter the sheet number in the log.
+
+The shared frame, interaction area, terrain seed and scene layout keep their Day One positions. The map face swaps between two illustrated district sheets after the radio call when the padded frame leaves the camera frustum. Restart cancels a pending change or restores the local chart after a completed one.
+
+Run `godot --headless --path . --script res://tests/district_map.gd` for the early check, visible-edge case, objective order, and restart cases.
+
 ## Subsequent milestones
 
 1. Tune the path, scale, traversal and sightlines from a Day Zero playtest. Replace placeholders selectively.
 2. Extend the Day One objective sequence into repeatable day and night shifts. Advance time from authored objectives or deliberate rest and track learned landmarks.
-3. Build on the authored mug change with the wrong-map variation. Add scheduling and checkpoint replay as later anomalies require them.
+3. Use the first two anomalies as reference cases for later scheduling and checkpoint replay.
 4. Develop radio dialogue, night atmosphere and rare sightings once the day-to-night loop works. Add inventory only if objectives require it.
 
 ## Anomaly architecture

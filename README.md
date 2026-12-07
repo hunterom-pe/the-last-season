@@ -6,7 +6,7 @@ New Mexico, 1989. Norman returns for one last season as a Forest Service lookout
 
 1. Open the Godot 4.6 Standard Project Manager, choose **Import**, and select this folder's `project.godot`.
 2. Open the project, run the main scene with **F5**, and click inside the game window to begin. Procedural scenery is built when the scene starts.
-3. Walk to the tower, enter the cab and aim at the logbook until the prompt appears. Press **E** to sign it, then **N** to begin Day One. Follow the new objectives from the front deck to the radio and back to the log. Closing the shift brings on dusk. Step out onto the front deck for one last weather check, then return to the cab.
+3. Walk to the tower, enter the cab and aim at the logbook until the prompt appears. Press **E** to sign it, then **N** to begin Day One. Follow the new objectives from the front deck to the radio and back to the log. Closing the shift brings on dusk. Step out onto the front deck for one last weather check, then return to the cab. Press **N** when ready for Day Two. To play the morning radio call directly, open `scenes/day_two.tscn` in Godot and press **F6**.
 
 A workspace-local copy of Godot 4.6.3 Standard was used for validation. From this project directory, run it with:
 
@@ -25,7 +25,7 @@ The project uses the Compatibility renderer and has no asset downloads or add-on
 | Mouse | Look |
 | Shift | Move faster |
 | E | Use the object in the interaction prompt |
-| N | Begin Day One after signing the arrival log |
+| N | Begin the next day when prompted |
 | R | Restart the current day while the mouse is captured |
 | Escape | Release the mouse |
 
@@ -36,4 +36,4 @@ The project uses the Compatibility renderer and has no asset downloads or add-on
 - `scenes/day_zero.tscn` composes the ridge, tower, player and HUD. `scenes/day_one.tscn` reuses that layout for the first shift.
 - `scripts/lookout_shift.gd` defines the objective order and on-screen dialogue. `scripts/sunset.gd` applies the opening light and dusk transition.
 
-The Day Zero sunset is fixed. Day One introduces one text-only radio companion and begins in daylight. Both days open with one mug and a local map in the cab.
+The Day Zero sunset is fixed. Day One introduces one text-only radio companion and begins in daylight. Day Two begins with both mugs on the desk and a radio request to confirm yesterday’s sighting.

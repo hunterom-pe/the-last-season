@@ -3,10 +3,11 @@ extends Node3D
 const TRAILHEAD := Vector2(-4.4, 35.0)
 const CAB_START := Vector3(0.35, 8.22, -9.50)
 const DAY_ONE_SCENE := "res://scenes/day_one.tscn"
+const DAY_TWO_SCENE := "res://scenes/day_two.tscn"
 const Ridge = preload("res://scripts/ridge.gd")
 const LookoutShift = preload("res://scripts/lookout_shift.gd")
 
-@export_range(0, 1) var day := 0
+@export_range(0, 2) var day := 0
 
 @onready var player = $Player
 @onready var hud = $ArrivalHUD
@@ -16,6 +17,7 @@ const LookoutShift = preload("res://scripts/lookout_shift.gd")
 
 var shift: LookoutShift
 var visited_evening_deck := false
+var basin_chart_active := false
 
 
 func _ready() -> void:
@@ -28,8 +30,12 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if day == 0 and shift.is_complete() and event.is_action_pressed("next_day"):
+	if not event.is_action_pressed("next_day"):
+		return
+	if day == 0 and shift.is_complete():
 		get_tree().change_scene_to_file(DAY_ONE_SCENE)
+	elif day == 1 and lookout.extra_mug.visible:
+		get_tree().change_scene_to_file(DAY_TWO_SCENE)
 
 
 func _physics_process(_delta: float) -> void:
@@ -38,7 +44,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _reset_position() -> void:
-	if day == 1:
+	if day > 0:
 		player.reset_at(CAB_START, PI)
 		return
 	var height := Ridge.height_at(TRAILHEAD.x, TRAILHEAD.y)
@@ -48,7 +54,9 @@ func _reset_position() -> void:
 func _restart() -> void:
 	set_process(false)
 	visited_evening_deck = false
-	lookout.extra_mug.hide()
+	lookout.extra_mug.visible = day == 2
+	basin_chart_active = false
+	lookout.set_basin_chart(false)
 	shift.restart()
 	sky.set_opening_light(day)
 	_reset_position()
@@ -57,25 +65,39 @@ func _restart() -> void:
 
 
 func _show_target(target: StringName) -> void:
-	hud.show_interaction(shift.current()["action"] if shift.matches(target) else "")
+	hud.show_interaction(shift.current()["action"] if _can_use(target) else "")
+
+
+func _can_use(target: StringName) -> bool:
+	return shift.matches(target) and (day != 2 or target != &"map" or basin_chart_active)
 
 
 func _interact(target: StringName) -> void:
-	if not shift.advance(target):
+	if not _can_use(target):
 		return
+	shift.advance(target)
 	hud.set_step(shift.current())
 	_show_target(target)
 	if day == 1 and shift.is_complete():
 		sky.settle_into_dusk()
 		set_process(true)
+	elif day == 2 and target == &"radio" and shift.matches(&"survey"):
+		set_process(true)
 
 
 func _process(_delta: float) -> void:
+	if day == 2:
+		if lookout.out_of_view(player.camera, lookout.map_frame, 0.025):
+			lookout.set_basin_chart(true)
+			basin_chart_active = true
+			set_process(false)
+		return
 	if not visited_evening_deck:
 		if not lookout.on_front_deck(player.global_position):
 			return
 		visited_evening_deck = true
 		hud.set_step({"objective": "Off duty for the evening."})
-	if lookout.desk_out_of_view(player.camera):
+	if lookout.out_of_view(player.camera, lookout.desk_top, 0.20):
 		lookout.extra_mug.show()
+		hud.set_step({"objective": "Off duty for the evening.", "next": "N   Begin Day Two"})
 		set_process(false)

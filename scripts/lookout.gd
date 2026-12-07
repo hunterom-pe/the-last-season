@@ -9,6 +9,10 @@ const STAIR_WIDTH := 1.64
 
 var extra_mug: Node3D
 var desk_top: MeshInstance3D
+var map_frame: MeshInstance3D
+var map_surface := Geometry.material(Color.WHITE)
+const RIDGE_CHART := preload("res://art/maps/south_ridge.png")
+const BASIN_CHART := preload("res://art/maps/salitral_basin.png")
 
 var timber := Geometry.material(Color("#5c4432"))
 var boards := Geometry.material(Color("#a47b52"))
@@ -155,19 +159,12 @@ func _furnish() -> void:
 	add_child(extra_mug)
 
 	var map_at := Vector3(1.43, DECK + 1.66, -2.31)
-	_box(Vector3(1.06, 0.71, 0.02), map_at, timber)
+	map_frame = _box(Vector3(1.06, 0.71, 0.02), map_at, timber)
 	_add_target(&"map", map_at, Vector3(1.06, 0.71, 0.11))
-	_box(Vector3(0.98, 0.63, 0.012), map_at + Vector3.FORWARD * -0.016, paper)
-	_text("RIDGE & SOUTH APPROACH", map_at + Vector3(0, 0.22, 0.025), 36, 0.0014, Color("#453926"))
-	for contour in 5:
-		for segment in 11:
-			var a := segment * TAU / 11.0
-			var b := (segment + 1) * TAU / 11.0
-			var radius := 0.065 + contour * 0.035
-			var from := map_at + Vector3(cos(a) * radius * 1.62, sin(a) * radius * 0.89 - 0.05, 0.026)
-			var to := map_at + Vector3(cos(b) * radius * 1.62, sin(b) * radius * 0.89 - 0.05, 0.026)
-			_beam(from, to, 0.005, boards)
-	_box(Vector3(0.065, 0.065, 0.013), map_at + Vector3(0.028, 0.016, 0.028), metal)
+	var sheet := QuadMesh.new()
+	sheet.size = Vector2(1.0, 0.635)
+	map_surface.albedo_texture = RIDGE_CHART
+	Geometry.mesh(self, sheet, map_at + Vector3.BACK * 0.013, map_surface)
 
 	_box(Vector3(0.48, 0.095, 0.43), Vector3(-1.68, DECK + 0.48, -0.92), boards, true)
 	_box(Vector3(0.44, 0.49, 0.06), Vector3(-1.68, DECK + 0.76, -0.73), boards, true)
@@ -197,12 +194,15 @@ func on_front_deck(feet: Vector3) -> bool:
 		and local.z >= 2.85 and local.z <= DECK_FRONT)
 
 
-func desk_out_of_view(camera: Camera3D) -> bool:
-	# Enclose the tabletop and mugs. A partially visible desk delays the change.
-	var bounds := desk_top.get_aabb().grow(0.20)
+func set_basin_chart(active: bool) -> void:
+	map_surface.albedo_texture = BASIN_CHART if active else RIDGE_CHART
+
+
+func out_of_view(camera: Camera3D, prop: MeshInstance3D, padding: float) -> bool:
+	var bounds := prop.get_aabb().grow(padding)
 	var corners := PackedVector3Array()
 	for index in 8:
-		corners.append(desk_top.to_global(bounds.get_endpoint(index)))
+		corners.append(prop.to_global(bounds.get_endpoint(index)))
 	for plane in camera.get_frustum():
 		var entirely_outside := true
 		for corner in corners:

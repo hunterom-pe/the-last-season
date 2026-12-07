@@ -87,7 +87,7 @@ func _process(_delta: float) -> void:
 
 
 func set_day(day: int) -> void:
-	day_label.text = ("DAY ZERO" if day == 0 else "DAY ONE") + "  /  NEW MEXICO, 1989"
+	day_label.text = ["DAY ZERO", "DAY ONE", "DAY TWO"][day] + "  /  NEW MEXICO, 1989"
 
 
 func set_step(step: Dictionary) -> void:
