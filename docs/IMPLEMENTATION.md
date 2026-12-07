@@ -1,6 +1,6 @@
 # The Last Season · Technical Implementation Plan
 
-Version 0.2 · December 7, 2026
+Version 0.3 · December 7, 2026
 
 ## Day Zero
 
@@ -32,11 +32,17 @@ The Day One scene inherits the Day Zero world layout. The day controller owns sh
 - **Objectives.** Survey the horizon from the marked front-deck station, read the wall map, record the observation, exchange text over the desk radio, and close the log. Interacting with an out-of-order object leaves progress unchanged.
 - **Time and replay.** Closing the log advances the scene to dusk. Restart restores the current day's opening position, objective, and lighting, including during the dusk transition.
 
+## Day One evening round
+
+Closing the shift starts the dusk transition and prompts one last weather check. Crossing onto the front deck completes the round, even if Norman walks backward while watching the cab. The lookout reveals the second enamel mug once the entire padded tabletop is outside the camera frustum. The mug stays until restart. The HUD acknowledges the round, and the player can find the change on returning to the desk.
+
+Run `godot --headless --path . --script res://tests/evening_round.gd` from the project directory. The regression covers Day Zero, premature deck visits, a desk at the edge of the screen, repeated visits, and restarting before and after the change.
+
 ## Subsequent milestones
 
 1. Tune the path, scale, traversal and sightlines from a Day Zero playtest. Replace placeholders selectively.
 2. Extend the Day One objective sequence into repeatable day and night shifts. Advance time from authored objectives or deliberate rest and track learned landmarks.
-3. Add a first small anomaly sequence and verify that a reproducible seed, checkpoint replay and exit route agree.
+3. Build on the authored mug change with the wrong-map variation. Add scheduling and checkpoint replay as later anomalies require them.
 4. Develop radio dialogue, night atmosphere and rare sightings once the day-to-night loop works. Add inventory only if objectives require it.
 
 ## Anomaly architecture

@@ -12,7 +12,10 @@ const LookoutShift = preload("res://scripts/lookout_shift.gd")
 @onready var hud = $ArrivalHUD
 @onready var sky = $Sunset
 
+@onready var lookout = $Lookout
+
 var shift: LookoutShift
+var visited_evening_deck := false
 
 
 func _ready() -> void:
@@ -43,6 +46,9 @@ func _reset_position() -> void:
 
 
 func _restart() -> void:
+	set_process(false)
+	visited_evening_deck = false
+	lookout.extra_mug.hide()
 	shift.restart()
 	sky.set_opening_light(day)
 	_reset_position()
@@ -61,3 +67,15 @@ func _interact(target: StringName) -> void:
 	_show_target(target)
 	if day == 1 and shift.is_complete():
 		sky.settle_into_dusk()
+		set_process(true)
+
+
+func _process(_delta: float) -> void:
+	if not visited_evening_deck:
+		if not lookout.on_front_deck(player.global_position):
+			return
+		visited_evening_deck = true
+		hud.set_step({"objective": "Off duty for the evening."})
+	if lookout.desk_out_of_view(player.camera):
+		lookout.extra_mug.show()
+		set_process(false)

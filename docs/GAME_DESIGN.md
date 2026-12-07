@@ -1,6 +1,6 @@
 # The Last Season · Living Game Design Document
 
-Version 0.2 · December 7, 2026 · Day One vertical slice
+Version 0.3 · December 7, 2026 · Day One evening round
 
 ## Creative foundation
 
@@ -41,7 +41,7 @@ The sunset is held at a fixed time for this milestone. Use original procedural g
 
 Start in the cab with the ridge in daylight. Survey the south ridge from the front deck, confirm the bearing on the wall map, and write a short observation in the log. Check in with the neighboring lookout by radio, then close the shift in the log to advance to dusk. The familiarity of the exchange gives Norman something human to return to and establishes what an ordinary shift feels like.
 
-The radio exchange is text-only. The character's name and the exact survey geography remain open. The player can repeat the shift or linger on the ridge after darkening. The one-mug arrangement remains the ordinary baseline for a later anomaly.
+The radio exchange is text-only. The character's name and the exact survey geography remain open. The player can repeat the shift or linger on the ridge after darkening. Norman makes one last weather check from the front deck. When the desk is out of sight, a second enamel mug appears beside his. The evening ends quietly enough for a player to walk past both mugs without noticing.
 
 ## Decisions to revisit
 

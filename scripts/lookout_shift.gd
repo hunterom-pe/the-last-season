@@ -49,7 +49,7 @@ const DAY_ONE := [
 		"note": "Norman\nSouth line's clear. Good to hear a familiar voice.\n\nLookout over radio\nGood to have you back, Norman. I'll listen for you tomorrow.",
 	},
 	{
-		"objective": "Shift complete. Dusk settles over the ridge.",
+		"objective": "Check the sky from the front deck before dark.",
 		"action": "",
 	},
 ]

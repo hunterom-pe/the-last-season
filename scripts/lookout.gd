@@ -7,6 +7,9 @@ const STAIR_COUNT := 24
 const TREAD := 0.37
 const STAIR_WIDTH := 1.64
 
+var extra_mug: Node3D
+var desk_top: MeshInstance3D
+
 var timber := Geometry.material(Color("#5c4432"))
 var boards := Geometry.material(Color("#a47b52"))
 var trim := Geometry.material(Color("#ded0ab"))
@@ -120,7 +123,7 @@ func _window(at: Vector3, size: Vector3) -> void:
 
 func _furnish() -> void:
 	var desk := Vector3(-1.1, DECK + 0.94, -1.84)
-	_box(Vector3(2.1, 0.11, 0.83), desk, boards, true)
+	desk_top = _box(Vector3(2.1, 0.11, 0.83), desk, boards, true)
 	for x in [-0.91, 0.91]:
 		for z in [-0.32, 0.32]:
 			_box(Vector3(0.10, 0.88, 0.10), desk + Vector3(x, -0.48, z), timber, true)
@@ -142,15 +145,14 @@ func _furnish() -> void:
 
 	_add_target(&"radio", radio, Vector3(0.59, 0.31, 0.40))
 
-	var mug := desk + Vector3(0.79, 0.11, 0.07)
-	var enamel := Geometry.material(Color("#e0d9bd"))
-	Geometry.cylinder(self, 0.066, 0.072, 0.11, mug, enamel)
-	var top := Geometry.cylinder(self, 0.058, 0.058, 0.004, mug + Vector3.UP * 0.055, timber)
-	top.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var handle := TorusMesh.new()
-	handle.inner_radius = 0.025
-	handle.outer_radius = 0.039
-	Geometry.mesh(self, handle, mug + Vector3(0.073, 0, 0), enamel).rotation.x = PI / 2.0
+	var original := _build_mug(desk + Vector3(0.79, 0.11, 0.07))
+	original.name = "CoffeeMug"
+	extra_mug = original.duplicate() as Node3D
+	extra_mug.name = "SecondCoffeeMug"
+	extra_mug.position += Vector3(-0.21, 0, -0.14)
+	extra_mug.rotation.y = -0.8
+	extra_mug.hide()
+	add_child(extra_mug)
 
 	var map_at := Vector3(1.43, DECK + 1.66, -2.31)
 	_box(Vector3(1.06, 0.71, 0.02), map_at, timber)
@@ -172,6 +174,44 @@ func _furnish() -> void:
 	for x in [-1.86, -1.50]:
 		for z in [-1.08, -0.77]:
 			_box(Vector3(0.06, 0.46, 0.06), Vector3(x, DECK + 0.23, z), timber, true)
+
+
+func _build_mug(at: Vector3) -> Node3D:
+	var mug := Node3D.new()
+	mug.position = at
+	add_child(mug)
+	var enamel := Geometry.material(Color("#e0d9bd"))
+	Geometry.cylinder(mug, 0.066, 0.072, 0.11, Vector3.ZERO, enamel)
+	var coffee := Geometry.cylinder(mug, 0.058, 0.058, 0.004, Vector3.UP * 0.055, timber)
+	coffee.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var handle := TorusMesh.new()
+	handle.inner_radius = 0.025
+	handle.outer_radius = 0.039
+	Geometry.mesh(mug, handle, Vector3(0.073, 0, 0), enamel).rotation.x = PI / 2.0
+	return mug
+
+
+func on_front_deck(feet: Vector3) -> bool:
+	var local := to_local(feet)
+	return (absf(local.y - DECK) < 0.22 and absf(local.x) < 3.5
+		and local.z >= 2.85 and local.z <= DECK_FRONT)
+
+
+func desk_out_of_view(camera: Camera3D) -> bool:
+	# Enclose the tabletop and mugs. A partially visible desk delays the change.
+	var bounds := desk_top.get_aabb().grow(0.20)
+	var corners := PackedVector3Array()
+	for index in 8:
+		corners.append(desk_top.to_global(bounds.get_endpoint(index)))
+	for plane in camera.get_frustum():
+		var entirely_outside := true
+		for corner in corners:
+			if plane.distance_to(corner) <= 0:
+				entirely_outside = false
+				break
+		if entirely_outside:
+			return true
+	return false
 
 
 func _build_survey_station() -> void:

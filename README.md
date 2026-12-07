@@ -6,7 +6,7 @@ New Mexico, 1989. Norman returns for one last season as a Forest Service lookout
 
 1. Open the Godot 4.6 Standard Project Manager, choose **Import**, and select this folder's `project.godot`.
 2. Open the project, run the main scene with **F5**, and click inside the game window to begin. Procedural scenery is built when the scene starts.
-3. Walk to the tower, enter the cab and aim at the logbook until the prompt appears. Press **E** to sign it, then **N** to begin Day One. Follow the new objectives from the front deck to the radio and back to the log. Closing the shift brings on dusk.
+3. Walk to the tower, enter the cab and aim at the logbook until the prompt appears. Press **E** to sign it, then **N** to begin Day One. Follow the new objectives from the front deck to the radio and back to the log. Closing the shift brings on dusk. Step out onto the front deck for one last weather check, then return to the cab.
 
 A workspace-local copy of Godot 4.6.3 Standard was used for validation. From this project directory, run it with:
 
@@ -36,4 +36,4 @@ The project uses the Compatibility renderer and has no asset downloads or add-on
 - `scenes/day_zero.tscn` composes the ridge, tower, player and HUD. `scenes/day_one.tscn` reuses that layout for the first shift.
 - `scripts/lookout_shift.gd` defines the objective order and on-screen dialogue. `scripts/sunset.gd` applies the opening light and dusk transition.
 
-The Day Zero sunset is fixed. Day One introduces one text-only radio companion and begins in daylight. The cab has one mug and a local map in both scenes.
+The Day Zero sunset is fixed. Day One introduces one text-only radio companion and begins in daylight. Both days open with one mug and a local map in the cab.
