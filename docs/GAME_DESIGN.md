@@ -1,6 +1,6 @@
 # The Last Season · Living Game Design Document
 
-Version 0.4 · December 7, 2026 · Day Two morning call
+Version 0.5 · December 7, 2026 · Day Two trail round
 
 ## Creative foundation
 
@@ -48,6 +48,12 @@ The radio exchange is text-only. The character's name and the exact survey geogr
 Both mugs are on the desk when the neighboring lookout calls. Norman takes a bearing on yesterday's south saddle from the deck, then checks the district sheet. The ridge outside is familiar. The paper shows Salitral Basin, a salt flat he remembers working years ago. He can give the companion a reliable sight bearing and leave the discrepancy in his log. The partner's ordinary reply leaves the interpretation to the player.
 
 The wall map begins each Day Two run with the local ridge sheet. The first call enables the change. Let the player see the basin sheet only after the entire frame has left view.
+
+## The district line · Day Two afternoon
+
+Norman checks the old district sign against the unfamiliar sheet. A lightning-split ponderosa stands at the junction, with one living crown and pale wood exposed on the broken limb. The sign reads Ridge District 04 and points down the lower draw.
+
+Following the downhill fork through a sandstone cut brings Norman toward that same sign from the original direction. The route repeats as long as he keeps following the fork. Give the player time to recognize the tree. The radio stays quiet and the objective holds steady. Turning back up the approach leads to the tower, where Norman records the number and the repeat sighting. The outing can be replayed from the cab.
 
 ## Decisions to revisit
 

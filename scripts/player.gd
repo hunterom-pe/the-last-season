@@ -1,5 +1,6 @@
 extends CharacterBody3D
 
+signal walked(previous: Vector3, current: Vector3)
 signal target_changed(target: StringName)
 signal interacted(target: StringName)
 signal restart_requested
@@ -51,7 +52,9 @@ func _physics_process(delta: float) -> void:
 	velocity.z = move_toward(velocity.z, heading.z * speed, 24.0 * delta)
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+	var previous := global_position
 	move_and_slide()
+	walked.emit(previous, global_position)
 
 	var target: StringName
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:

@@ -1,6 +1,10 @@
 extends Node3D
 
 const Geometry = preload("res://scripts/geometry.gd")
+const Trail = preload("res://scripts/trail_layout.gd")
+
+@export var has_trail_fork := false
+
 const TERRAIN_RADIUS := 92
 const STEP := 1.0
 const SEED := 1989
@@ -25,6 +29,15 @@ static func height_at(x: float, z: float) -> float:
 	return lerpf(3.6, terrain, clearing)
 
 
+func ground_height(x: float, z: float) -> float:
+	var natural := height_at(x, z)
+	if not has_trail_fork:
+		return natural
+	var dz := z - Trail.LOWER_CUT
+	var region := (1.0 - smoothstep(11.0, 15.0, absf(dz))) * (1.0 - smoothstep(9.0, 15.0, absf(x - Trail.cut_center(dz))))
+	return lerpf(natural, height_at(x, Trail.UPPER_CUT + dz) - Trail.DROP, region)
+
+
 func _ready() -> void:
 	_build_ground()
 	_build_vegetation()
@@ -40,21 +53,30 @@ func _build_ground() -> void:
 			var x := (column - TERRAIN_RADIUS) * STEP
 			var z := (row - TERRAIN_RADIUS) * STEP
 			var normal := Vector3(
-				height_at(x - 0.25, z) - height_at(x + 0.25, z),
+				ground_height(x - 0.25, z) - ground_height(x + 0.25, z),
 				0.5,
-				height_at(x, z - 0.25) - height_at(x, z + 0.25)
+				ground_height(x, z - 0.25) - ground_height(x, z + 0.25)
 			).normalized()
 			var distance := absf(x - path_center(z))
+			if has_trail_fork and z >= 26.0:
+				var old_track := lerpf(4.0, path_center(z), smoothstep(Trail.FORK_Z, 43.0, z))
+				distance = absf(x - old_track)
 			var edge := 1.8 + sin(z * 0.58) * 0.22
 			var path_weight := (1.0 - smoothstep(edge - 0.6, edge + 0.7, distance))
 			path_weight *= smoothstep(-13.0, 0.0, z) * (1.0 - smoothstep(46.0, 58.0, z))
+			if has_trail_fork:
+				var fork := 1.0 - smoothstep(1.1, 2.55, absf(x - Trail.center(z)))
+				fork *= smoothstep(0.0, 3.0, z) * (1.0 - smoothstep(70.0, 75.0, z))
+				# Blend the approach into the upper cut. The old track branches off at the pine.
+				path_weight *= 1.0 - smoothstep(3.0, 6.0, z) * (1.0 - smoothstep(26.0, Trail.FORK_Z, z))
+				path_weight = maxf(path_weight, fork)
 			var moss := 0.5 + 0.5 * sin(x * 0.18) * cos(z * 0.22)
 			var ground := SOIL.lerp(Color("#66654c"), moss * 0.54)
 			var tint := ground.lerp(PATH, path_weight)
 			tint = tint.lerp(Color("#493f34"), 0.15 * absf(sin(x * 4.1 + z * 2.8)))
 			surface.set_color(tint)
 			surface.set_normal(normal)
-			surface.add_vertex(Vector3(x, height_at(x, z), z))
+			surface.add_vertex(Vector3(x, ground_height(x, z), z))
 	_index_grid(surface, side, side)
 	var ground_mesh := surface.commit()
 	var soil := ShaderMaterial.new()
@@ -76,10 +98,12 @@ func _build_vegetation() -> void:
 		var z := rng.randf_range(-76.0, 73.0)
 		if not _clear_of_route(x, z, 3.3):
 			continue
-		var p := Vector3(x, height_at(x, z), z)
+		var p := Vector3(x, ground_height(x, z), z)
 		var height := rng.randf_range(5.7, 13.4)
 		var width := height * rng.randf_range(0.16, 0.24)
 		var twist := rng.randf_range(0.0, TAU)
+		if has_trail_fork and Trail.clearance(x, z) < width + 2.0:
+			continue
 		trunks.append(_scaled(p + Vector3.UP * height * 0.45, Vector3(height * 0.028, height * 0.91, height * 0.028), twist))
 		for layer in 3:
 			var fraction := 0.52 + layer * 0.135
@@ -101,11 +125,14 @@ func _build_vegetation() -> void:
 		if not _clear_of_route(x, z, 1.95):
 			continue
 		var size := rng.randf_range(0.16, 0.55)
-		var p := Vector3(x, height_at(x, z), z)
+		var twist := rng.randf() * TAU
+		if has_trail_fork and Trail.clearance(x, z) < 2.0:
+			continue
+		var p := Vector3(x, ground_height(x, z), z)
 		if i % 7 == 0:
-			stones.append(_scaled(p + Vector3.UP * size * 0.16, Vector3(size * 1.7, size, size), rng.randf() * TAU))
+			stones.append(_scaled(p + Vector3.UP * size * 0.16, Vector3(size * 1.7, size, size), twist))
 		else:
-			grass.append(_scaled(p, Vector3(size, size, size), rng.randf() * TAU))
+			grass.append(_scaled(p, Vector3(size, size, size), twist))
 
 	_batch(_taper(1.0, 0.52, 7), Geometry.material(Color("#654834")), trunks)
 	_batch(_pine_boughs(), Geometry.material(NEEDLES[0]), crowns)

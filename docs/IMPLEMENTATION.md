@@ -1,6 +1,6 @@
 # The Last Season · Technical Implementation Plan
 
-Version 0.4 · December 7, 2026
+Version 0.5 · December 7, 2026
 
 ## Day Zero
 
@@ -45,6 +45,14 @@ Press N when prompted after the evening round, or run `scenes/day_two.tscn` dire
 The shared frame, interaction area, terrain seed and scene layout keep their Day One positions. The map face swaps between two illustrated district sheets after the radio call when the padded frame leaves the camera frustum. Restart cancels a pending change or restores the local chart after a completed one.
 
 Run `godot --headless --path . --script res://tests/district_map.gd` for the early check, visible-edge case, objective order, and restart cases.
+
+## Day Two afternoon · District line
+
+Begin with N after logging the morning bearing, or open `scenes/trail_round.tscn` directly. The outing opens in the cab with the basin sheet and both mugs. R restarts the afternoon errand.
+
+The afternoon ridge paints the lower draw into the ground mesh, clears its corridor, and gives the two rock cuts matching local topography. The sign arms a downhill-only crossing. After each physics movement, the fork tests the player's actual segment against the lower cut plane, its width and ground height. A valid crossing translates the player into the upper cut, keeping camera orientation, velocity, lateral position and distance traveled past the plane. Each subsequent downhill lap is eligible. The first crossing makes the desk log available. Returning uphill to the tower and writing the entry ends the errand.
+
+Playtest by walking from the tower to the sign, following the marked fork twice, and retracing the approach to the cab. The split pine should come into view ahead each time. Run `godot --headless --path . --script res://tests/trail_crossing.gd` to check crossing direction, lateral and vertical limits, momentum, objective order and restart.
 
 ## Subsequent milestones
 

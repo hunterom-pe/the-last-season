@@ -86,8 +86,32 @@ const DAY_TWO := [
 	},
 	{
 		"objective": "Bearing logged. Morning call complete.",
+		"next": "N   Walk the district line",
 		"action": "",
-		"note": "Lookout log\nSouth saddle, 184°. Wall sheet 17-B. Check the district index on the next supply run.",
+		"note": "Lookout log\nSouth saddle, 184°. Wall sheet 17-B. Check the number on the old trail sign.",
+	},
+]
+
+const TRAIL_ROUND := [
+	{
+		"target": &"district_sign",
+		"objective": "Read the district sign down the tower trail.",
+		"action": "Read the trail sign",
+	},
+	{
+		"target": &"walk_draw",
+		"objective": "Walk the lower draw, then log the district.",
+		"action": "",
+	},
+	{
+		"target": &"log",
+		"objective": "Walk the lower draw, then log the district.",
+		"action": "Enter the district and trail observation",
+	},
+	{
+		"objective": "District check entered. Off duty.",
+		"action": "",
+		"note": "Lookout log\nRidge District 04. The split pine came up on my left twice going downhill. Walked back to the tower.",
 	},
 ]
 
@@ -96,7 +120,7 @@ var index := 0
 
 
 func _init(day: int) -> void:
-	steps = [DAY_ZERO, DAY_ONE, DAY_TWO][day]
+	steps = [DAY_ZERO, DAY_ONE, DAY_TWO, TRAIL_ROUND][day]
 
 
 func current() -> Dictionary:

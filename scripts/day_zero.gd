@@ -4,10 +4,11 @@ const TRAILHEAD := Vector2(-4.4, 35.0)
 const CAB_START := Vector3(0.35, 8.22, -9.50)
 const DAY_ONE_SCENE := "res://scenes/day_one.tscn"
 const DAY_TWO_SCENE := "res://scenes/day_two.tscn"
+const TRAIL_SCENE := "res://scenes/trail_round.tscn"
 const Ridge = preload("res://scripts/ridge.gd")
 const LookoutShift = preload("res://scripts/lookout_shift.gd")
 
-@export_range(0, 2) var day := 0
+@export_enum("Day Zero", "Day One", "Day Two", "Day Two afternoon") var day := 0
 
 @onready var player = $Player
 @onready var hud = $ArrivalHUD
@@ -25,6 +26,8 @@ func _ready() -> void:
 	player.restart_requested.connect(_restart)
 	player.target_changed.connect(_show_target)
 	player.interacted.connect(_interact)
+	if day == 3:
+		$TrailFork.loop_crossed.connect(_on_trail_crossed)
 	hud.set_day(day)
 	_restart()
 
@@ -36,6 +39,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().change_scene_to_file(DAY_ONE_SCENE)
 	elif day == 1 and lookout.extra_mug.visible:
 		get_tree().change_scene_to_file(DAY_TWO_SCENE)
+	elif day == 2 and shift.is_complete():
+		get_tree().change_scene_to_file(TRAIL_SCENE)
 
 
 func _physics_process(_delta: float) -> void:
@@ -54,9 +59,11 @@ func _reset_position() -> void:
 func _restart() -> void:
 	set_process(false)
 	visited_evening_deck = false
-	lookout.extra_mug.visible = day == 2
-	basin_chart_active = false
-	lookout.set_basin_chart(false)
+	lookout.extra_mug.visible = day >= 2
+	basin_chart_active = day == 3
+	lookout.set_basin_chart(basin_chart_active)
+	if day == 3:
+		$TrailFork.active = false
 	shift.restart()
 	sky.set_opening_light(day)
 	_reset_position()
@@ -78,7 +85,9 @@ func _interact(target: StringName) -> void:
 	shift.advance(target)
 	hud.set_step(shift.current())
 	_show_target(target)
-	if day == 1 and shift.is_complete():
+	if day == 3:
+		$TrailFork.active = not shift.is_complete()
+	elif day == 1 and shift.is_complete():
 		sky.settle_into_dusk()
 		set_process(true)
 	elif day == 2 and target == &"radio" and shift.matches(&"survey"):
@@ -101,3 +110,9 @@ func _process(_delta: float) -> void:
 		lookout.extra_mug.show()
 		hud.set_step({"objective": "Off duty for the evening.", "next": "N   Begin Day Two"})
 		set_process(false)
+
+
+func _on_trail_crossed() -> void:
+	if shift.advance(&"walk_draw"):
+		hud.set_step(shift.current())
+		_show_target(player.aimed_target)

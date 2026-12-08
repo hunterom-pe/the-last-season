@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/day_zero.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/trail_fork.gd" id="2"]
+
+[node name="TrailRound" instance=ExtResource("1")]
+day = 3
+
+[node name="Ridge" parent="." index="0"]
+has_trail_fork = true
+
+[node name="TrailFork" type="Node3D" parent="."]
+script = ExtResource("2")
