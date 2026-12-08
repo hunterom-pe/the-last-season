@@ -104,6 +104,11 @@ func _build_vegetation() -> void:
 		var twist := rng.randf_range(0.0, TAU)
 		if has_trail_fork and Trail.clearance(x, z) < width + 2.0:
 			continue
+		# Open the last uphill view from the rock cut to the lookout roof.
+		if z > -5.0 and z < 13.0:
+			var sight_x := lerpf(0.0, -5.0, clampf((z + 8.0) / 20.0, 0.0, 1.0))
+			if absf(x - sight_x) < width + 1.4:
+				continue
 		trunks.append(_scaled(p + Vector3.UP * height * 0.45, Vector3(height * 0.028, height * 0.91, height * 0.028), twist))
 		for layer in 3:
 			var fraction := 0.52 + layer * 0.135

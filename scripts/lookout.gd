@@ -46,7 +46,9 @@ func _build_frame() -> void:
 	# A continuous collider prevents seams between the deck boards.
 	var floor := BoxShape3D.new()
 	floor.size = Vector3(7.0, 0.20, 7.3)
-	Geometry.body(self, floor).position = Vector3(0.0, DECK - 0.10, 0.15)
+	var deck_body := Geometry.body(self, floor)
+	deck_body.add_to_group("wooden_floor")
+	deck_body.position = Vector3(0.0, DECK - 0.10, 0.15)
 	var alternate := Geometry.material(Color("#93704f"))
 	for index in 24:
 		var x := -3.5 + (index + 0.5) * 7.0 / 24.0
@@ -71,6 +73,7 @@ func _build_stairs() -> void:
 	var angle := atan2(DECK, run)
 	ramp.size = Vector3(STAIR_WIDTH, 0.15, Vector2(run, DECK).length())
 	var solid := Geometry.body(self, ramp)
+	solid.add_to_group("wooden_floor")
 	solid.rotation.x = angle
 	solid.position = Vector3(0, DECK * 0.5, DECK_FRONT + run * 0.5) - solid.basis.y * 0.075
 	for x in [-0.88, 0.88]:

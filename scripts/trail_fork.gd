@@ -79,10 +79,10 @@ func _build_junction() -> void:
 	_branch(foot, foot + Vector3(0.05, 3.3, 0), 0.47, 0.35, bark)
 	var fork := foot + Vector3(0.05, 3.1, 0)
 	var live_tip := foot + Vector3(1.3, 7.6, 0.6)
-	var snag := foot + Vector3(-1.5, 5.9, -0.3)
+	var snag := foot + Vector3(-2.0, 6.3, -0.48)
 	_branch(fork, live_tip, 0.32, 0.06, bark)
 	_branch(fork, snag, 0.31, 0.21, bark)
-	_branch(snag, snag + Vector3(-0.33, 0.9, 0), 0.21, 0.025, scar)
+	_branch(snag, snag + Vector3(-0.58, 1.12, 0), 0.21, 0.025, scar)
 	_branch(snag + Vector3(0.09, -0.15, 0), snag + Vector3(0.04, 0.50, 0.04), 0.13, 0.012, scar)
 	_branch(foot + Vector3(-0.02, 0.6, -0.42), fork + Vector3(-0.13, 0.12, -0.3), 0.033, 0.067, scar)
 	for i in 3:
@@ -108,6 +108,11 @@ func _build_junction() -> void:
 	board.rotation.y = PI
 	_sign_text(board, "RIDGE DISTRICT  04", Vector3(0, 0.085, 0.056), 0.0018)
 	_sign_text(board, "←  LOWER DRAW", Vector3(0, -0.10, 0.056), 0.0016)
+	# Uphill walkers see the lookout direction on the reverse of the district plate.
+	var reverse := Node3D.new()
+	board.add_child(reverse)
+	reverse.rotation.y = PI
+	_sign_text(reverse, "↑  RIDGE LOOKOUT", Vector3(0, 0.0, 0.056), 0.0019)
 	var target := Area3D.new()
 	target.name = "DistrictSign"
 	target.collision_layer = 4

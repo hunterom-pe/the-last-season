@@ -55,6 +55,10 @@ Norman checks the old district sign against the unfamiliar sheet. A lightning-sp
 
 Following the downhill fork through a sandstone cut brings Norman toward that same sign from the original direction. The route repeats as long as he keeps following the fork. Give the player time to recognize the tree. The radio stays quiet and the objective holds steady. Turning back up the approach leads to the tower, where Norman records the number and the repeat sighting. The outing can be replayed from the cab.
 
+## Ridge landmarks and sound
+
+The split pine has a bare, splintered limb opposite its living crown. The reverse of the district sign points uphill toward the lookout. Near the upper rock cut, the trees open around a view of the tower roof. Wind is audible in the pines and quieter inside the cab. Norman’s steps change from grit to hollow boards on the stairs, deck and cab floor.
+
 ## Decisions to revisit
 
 The specific district, season dates, radio contact's identity, final chapter count and ending remain open. Day Zero uses a fictional ridge and an arrival log as provisional framing. Update this document when a playtest or creative decision changes the baseline.
