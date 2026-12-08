@@ -15,7 +15,7 @@ const DUSK := [
 const DUSK_DURATION := 6.0
 
 var sky_material := ProceduralSkyMaterial.new()
-var sun := DirectionalLight3D.new()
+var sun: DirectionalLight3D
 var transition: Tween
 
 
@@ -31,6 +31,7 @@ func _ready() -> void:
 	environment.sky = Sky.new()
 	environment.sky.sky_material = sky_material
 
+	sun = DirectionalLight3D.new()
 	sun.shadow_enabled = true
 	sun.light_angular_distance = 0.55
 	sun.directional_shadow_max_distance = 87.0

@@ -110,8 +110,34 @@ const TRAIL_ROUND := [
 	},
 	{
 		"objective": "District check entered. Off duty.",
+		"next": "N   Take the night watch",
 		"action": "",
 		"note": "Lookout log\nRidge District 04. The split pine came up on my left twice going downhill. Walked back to the tower.",
+	},
+]
+
+const NIGHT_WATCH := [
+	{
+		"target": &"radio",
+		"objective": "Check in for the night watch.",
+		"action": "Make the evening radio check",
+	},
+	{
+		"target": &"survey",
+		"objective": "Check the south ridge for lights.",
+		"action": "Sweep the ridge for lights",
+		"note": "Lookout over radio\nGot you clear, Norman. Give the south line a look before you settle in. I'll be on this channel.",
+	},
+	{
+		"target": &"log",
+		"objective": "Enter the visibility in the night log.",
+		"action": "Record the south ridge sweep",
+		"note": "Norman\nI can pick out the saddle and the tops of the pines. No lights along the draw.",
+	},
+	{
+		"objective": "Watch logged. The ridge is quiet.",
+		"action": "",
+		"note": "Night log\nSouth line clear to the saddle. Radio checked.",
 	},
 ]
 
@@ -120,7 +146,7 @@ var index := 0
 
 
 func _init(day: int) -> void:
-	steps = [DAY_ZERO, DAY_ONE, DAY_TWO, TRAIL_ROUND][day]
+	steps = [DAY_ZERO, DAY_ONE, DAY_TWO, TRAIL_ROUND, NIGHT_WATCH][day]
 
 
 func current() -> Dictionary:

@@ -5,10 +5,11 @@ const CAB_START := Vector3(0.35, 8.22, -9.50)
 const DAY_ONE_SCENE := "res://scenes/day_one.tscn"
 const DAY_TWO_SCENE := "res://scenes/day_two.tscn"
 const TRAIL_SCENE := "res://scenes/trail_round.tscn"
+const NIGHT_SCENE := "res://scenes/night_watch.tscn"
 const Ridge = preload("res://scripts/ridge.gd")
 const LookoutShift = preload("res://scripts/lookout_shift.gd")
 
-@export_enum("Day Zero", "Day One", "Day Two", "Day Two afternoon") var day := 0
+@export_enum("Day Zero", "Day One", "Day Two", "Day Two afternoon", "First night watch") var day := 0
 
 @onready var player = $Player
 @onready var hud = $ArrivalHUD
@@ -41,6 +42,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().change_scene_to_file(DAY_TWO_SCENE)
 	elif day == 2 and shift.is_complete():
 		get_tree().change_scene_to_file(TRAIL_SCENE)
+	elif day == 3 and shift.is_complete():
+		get_tree().change_scene_to_file(NIGHT_SCENE)
 
 
 func _physics_process(_delta: float) -> void:
@@ -60,7 +63,7 @@ func _restart() -> void:
 	set_process(false)
 	visited_evening_deck = false
 	lookout.extra_mug.visible = day >= 2
-	basin_chart_active = day == 3
+	basin_chart_active = day >= 3
 	lookout.set_basin_chart(basin_chart_active)
 	if day == 3:
 		$TrailFork.active = false
@@ -85,7 +88,9 @@ func _interact(target: StringName) -> void:
 	shift.advance(target)
 	hud.set_step(shift.current())
 	_show_target(target)
-	if day == 3:
+	if day == 4 and target == &"radio":
+		sky.begin_watch()
+	elif day == 3:
 		$TrailFork.active = not shift.is_complete()
 	elif day == 1 and shift.is_complete():
 		sky.settle_into_dusk()

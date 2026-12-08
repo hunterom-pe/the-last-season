@@ -8,6 +8,8 @@ New Mexico, 1989. Norman returns for one last season as a Forest Service lookout
 2. Open the project, run the main scene with **F5**, and click inside the game window to begin. Procedural scenery is built when the scene starts.
 3. Walk to the tower, enter the cab and aim at the logbook until the prompt appears. Press **E** to sign it, then **N** to begin Day One. Follow the new objectives from the front deck to the radio and back to the log. Closing the shift brings on dusk. Step out onto the front deck for one last weather check, then return to the cab. Press **N** when ready for Day Two. To play the morning radio call directly, open `scenes/day_two.tscn` in Godot and press **F6**. After logging the morning bearing, press **N** to walk the district line. You can start that outing directly with **F6** in `scenes/trail_round.tscn`.
 
+After logging the district line, press **N** for the first night watch. To test it directly, open `scenes/night_watch.tscn` and press **F6**. Use **E** at the radio, look up from the south deck as the stars appear, use the survey plate, then write the night log.
+
 A workspace-local copy of Godot 4.6.3 Standard was used for validation. From this project directory, run it with:
 
 ```sh

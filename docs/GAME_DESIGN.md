@@ -1,6 +1,6 @@
 # The Last Season · Living Game Design Document
 
-Version 0.5 · December 7, 2026 · Day Two trail round
+Version 0.6 · December 8, 2026 · First night watch
 
 ## Creative foundation
 
@@ -58,6 +58,10 @@ Following the downhill fork through a sandstone cut brings Norman toward that sa
 ## Ridge landmarks and sound
 
 The split pine has a bare, splintered limb opposite its living crown. The reverse of the district sign points uphill toward the lookout. Near the upper rock cut, the trees open around a view of the tower roof. Wind is audible in the pines and quieter inside the cab. Norman’s steps change from grit to hollow boards on the stairs, deck and cab floor.
+
+## The first night watch
+
+The neighboring lookout asks for one last sweep for lights. A warm bulb marks the cab door from the stairs. The stars come out over the south saddle, with a moon just large enough to catch the eye. Norman records how far he can see. The companion lets him work in silence, and the player can stay on the deck after the entry.
 
 ## Decisions to revisit
 

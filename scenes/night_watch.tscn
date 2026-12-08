@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/trail_round.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/night_sky.gd" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="Glass"]
+albedo_color = Color(0.99, 0.84, 0.6, 1)
+emission_enabled = true
+emission = Color(1, 0.62, 0.27, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="SphereMesh" id="Globe"]
+material = SubResource("Glass")
+radius = 0.13
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="Metal"]
+albedo_color = Color(0.23, 0.21, 0.17, 1)
+
+[sub_resource type="CylinderMesh" id="Socket"]
+material = SubResource("Metal")
+top_radius = 0.12
+bottom_radius = 0.1
+height = 0.13
+
+[node name="NightWatch" instance=ExtResource("1")]
+day = 4
+
+[node name="Sunset" parent="." index="2"]
+script = ExtResource("2")
+
+[node name="CabLight" type="OmniLight3D" parent="."]
+position = Vector3(-0.7, 10.62, -11.2)
+light_color = Color(1, 0.79, 0.55, 1)
+light_energy = 0.86
+shadow_enabled = true
+omni_range = 5.8
+
+[node name="Globe" type="MeshInstance3D" parent="CabLight"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("Globe")
+cast_shadow = 0
+
+[node name="Socket" type="MeshInstance3D" parent="CabLight"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("Socket")
