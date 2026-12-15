@@ -173,14 +173,36 @@ const DAWN := [
 		"note": "Norman\nTwo seventy. That’s where I watched it go down.",
 	},
 	{
-		"objective": "Morning bearings logged.",
-		"action": "",
+		"target": &"radio",
+		"objective": "Answer the morning call on the desk radio.",
+		"action": "Answer the lookout",
 		"note": "Lookout log\nSouth saddle 184°. Sunrise 270°. Drew a box around the second number.",
+	},
+	{
+		"target": &"radio",
+		"objective": "Give the lookout a visibility report.",
+		"action": "Report visibility to the saddle",
+		"note": "Lookout over radio\nMorning, Norman. I’ve got a little haze down low. How far can you see?",
+	},
+	{
+		"objective": "Reply at the desk radio.",
+		"note": "Norman\nClear all the way to the saddle.\n\nLookout over radio\nCopy that. Say, what made you put a box around two seventy?",
+		"replies": {
+			&"ask": {
+				"objective": "Morning call complete.",
+				"note": "Norman\nHow’d you know I boxed that number?\n\nLookout over radio\nYou just told me, Norm. Right before you gave me the visibility.",
+			},
+			&"sign_off": {
+				"objective": "Morning call complete.",
+				"note": "Norman\nI’ll check it again at noon. Ridge clear.\n\nLookout over radio\nNoon it is. You go get some coffee in you.",
+			},
+		},
 	},
 ]
 
 var steps: Array
 var index := 0
+var reply: StringName
 
 
 func _init(day: int) -> void:
@@ -188,7 +210,16 @@ func _init(day: int) -> void:
 
 
 func current() -> Dictionary:
+	if not reply.is_empty():
+		return steps[index]["replies"][reply]
 	return steps[index]
+
+
+func choose_reply(choice: StringName) -> bool:
+	if not current().get("replies", {}).has(choice):
+		return false
+	reply = choice
+	return true
 
 
 func matches(target: StringName) -> bool:
@@ -203,8 +234,9 @@ func advance(target: StringName) -> bool:
 
 
 func is_complete() -> bool:
-	return index == steps.size() - 1
+	return index == steps.size() - 1 and not current().has("replies")
 
 
 func restart() -> void:
 	index = 0
+	reply = &""

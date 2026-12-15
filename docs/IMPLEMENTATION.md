@@ -1,6 +1,6 @@
 # The Last Season · Technical Implementation Plan
 
-Version 0.7 · December 14, 2026
+Version 0.8 · December 14, 2026
 
 ## Day Zero
 
@@ -65,6 +65,12 @@ Check that the radio, deck survey and log advance in order, that the moon and st
 After the night log, N opens `scenes/dawn.tscn`. F6 provides direct entry with the same two mugs and basin map. The compass on the front rail enables a heading display. World north is −Z and east is +X. The dawn controller checks camera direction, pitch and deck position on each sighting. E confirms east, then the south saddle. The saddle check starts a seven-second transition. The shader and directional light share one western sun direction. Waiting holds the current objective.
 
 Run `godot --headless --path . --script res://tests/dawn.gd`. Check that incorrect bearings, looking down, standing indoors and premature logging cannot advance the sequence. Verify that R restores the compass objective and eastern glow during and after sunrise. In a rendered playthrough, check that the 184° notch is visible and that the disk clears the trees at 270° before writing the log.
+
+## Day Three · Morning call
+
+Writing the bearings reveals both numbers and a box around 270° on the desk page. The two radio interactions open the call and transmit only visibility. The final step in `LookoutShift` holds two replies. The shift records the selected reply once and completes when the player chooses. R clears the reply and the page.
+
+Run `godot --headless --path . --script res://tests/dawn.gd` for the order of events, both answers and replay. In a rendered run, aim at the radio after the report, look back at the book, then face the radio again. The prompt should return. Check that E, a released cursor and key presses aimed away from the radio leave the choice open. Check 1 and 2 on separate runs for distinct closing lines.
 
 ## Subsequent milestones
 

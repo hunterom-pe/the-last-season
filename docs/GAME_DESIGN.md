@@ -1,6 +1,6 @@
 # The Last Season · Living Game Design Document
 
-Version 0.7 · December 14, 2026 · Day Three dawn
+Version 0.8 · December 14, 2026 · Morning radio call
 
 ## Creative foundation
 
@@ -65,7 +65,13 @@ The neighboring lookout asks for one last sweep for lights. A warm bulb marks th
 
 ## Day Three · First light
 
-A strip of pink above the eastern pines gives Norman a familiar place to start. He checks the rail compass and sights east at 090°. The notch in the south ridge still bears 184°. When he searches for the sun, the disk clears the western peaks, throwing the tower’s shadow east. Let the player turn and take that last bearing in their own time. Norman boxes the second number in the log. The radio stays quiet.
+A strip of pink above the eastern pines gives Norman a familiar place to start. He checks the rail compass and sights east at 090°. The notch in the south ridge still bears 184°. When he searches for the sun, the disk clears the western peaks, throwing the tower’s shadow east. Let the player turn and take that last bearing in their own time. Norman boxes the second number in the log.
+
+## Day Three · The morning call
+
+The neighboring lookout asks how far Norman can see. Norman reports a clear view to the saddle. The lookout asks why he drew a box around two seventy. The player can turn back to the page and see exactly what the companion described. Norman has kept both the number and the mark to himself.
+
+Let the player decide how much to give away. If Norman asks, the lookout remembers hearing him say it just before his visibility report. If he signs off, they make plans to talk at noon. Both replies should sound like someone who knows him well. Leave the player free to walk the ridge afterward.
 
 ## Decisions to revisit
 

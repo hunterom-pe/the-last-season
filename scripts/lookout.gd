@@ -9,6 +9,7 @@ const STAIR_WIDTH := 1.64
 
 var extra_mug: Node3D
 var desk_top: MeshInstance3D
+var log_title: Label3D
 var map_frame: MeshInstance3D
 var map_surface := Geometry.material(Color.WHITE)
 const RIDGE_CHART := preload("res://art/maps/south_ridge.png")
@@ -138,8 +139,8 @@ func _furnish() -> void:
 	var log_at := desk + Vector3(0.18, 0.073, 0.12)
 	_box(Vector3(0.47, 0.030, 0.32), log_at, paper)
 	_add_target(&"log", log_at + Vector3.UP * 0.065, Vector3(0.54, 0.15, 0.38))
-	var ink := _text("ARRIVAL LOG", log_at + Vector3(0, 0.017, -0.053), 35, 0.0011, Color("#534639"))
-	ink.rotation.x = -PI / 2.0
+	log_title = _text("ARRIVAL LOG", log_at + Vector3(0, 0.017, -0.053), 35, 0.0011, Color("#534639"))
+	log_title.rotation.x = -PI / 2.0
 	for i in 5:
 		_box(Vector3(0.35, 0.001, 0.006), log_at + Vector3(0, 0.016, -0.015 + i * 0.024), trim)
 
@@ -226,6 +227,26 @@ func _build_survey_station() -> void:
 	label.rotation = Vector3(-PI / 2.0 - 0.19, 0, 0)
 	label.rotate_object_local(Vector3.BACK, PI)
 	_add_target(&"survey", top + Vector3.UP * 0.035, Vector3(0.65, 0.16, 0.34))
+
+
+func prepare_morning_log() -> Node3D:
+	log_title.text = "MORNING LOG"
+	var entry := Node3D.new()
+	log_title.add_child(entry)
+	entry.position = Vector3(0, -0.092, 0.002)
+	var pencil := Geometry.material(Color("#423a33"))
+	for side in [-1, 1]:
+		var number := Label3D.new()
+		number.text = "184°" if side == -1 else "270°"
+		number.position.x = side * 0.085
+		number.pixel_size = 0.0012
+		number.font_size = 38
+		number.modulate = pencil.albedo_color
+		number.outline_size = 0
+		entry.add_child(number)
+		Geometry.box(entry, Vector3(0.15, 0.005, 0.001), Vector3(0.085, side * 0.037, 0), pencil)
+		Geometry.box(entry, Vector3(0.005, 0.079, 0.001), Vector3(0.085 + side * 0.075, 0, 0), pencil)
+	return entry
 
 
 func build_compass() -> void:

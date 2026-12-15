@@ -92,12 +92,18 @@ func set_day(day: int) -> void:
 
 func set_step(step: Dictionary) -> void:
 	objective.text = step["objective"]
-	continue_label.text = step.get("next", "")
-	continue_label.visible = not continue_label.text.is_empty()
-	var arrival := objective.get_parent() as ColorRect
-	arrival.size.y = 134 if continue_label.visible else 99
+	show_options(step.get("next", ""))
 	note.text = step.get("note", "")
 	note_panel.visible = not note.text.is_empty()
+
+
+func show_options(options: String) -> void:
+	continue_label.text = options
+	continue_label.visible = not options.is_empty()
+	var arrival := objective.get_parent() as ColorRect
+	arrival.size.y = 99
+	if continue_label.visible:
+		arrival.size.y = 134 + 24 * options.count("\n")
 
 
 func show_interaction(action: String) -> void:

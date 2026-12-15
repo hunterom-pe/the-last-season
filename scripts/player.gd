@@ -38,7 +38,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("restart"):
 		restart_requested.emit()
 	if event.is_action_pressed("interact"):
-		interacted.emit(_target_under_cursor())
+		interacted.emit(target_under_cursor())
 
 
 func _physics_process(delta: float) -> void:
@@ -58,13 +58,13 @@ func _physics_process(delta: float) -> void:
 
 	var target: StringName
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		target = _target_under_cursor()
+		target = target_under_cursor()
 	if aimed_target != target:
 		aimed_target = target
 		target_changed.emit(target)
 
 
-func _target_under_cursor() -> StringName:
+func target_under_cursor() -> StringName:
 	interaction_ray.force_raycast_update()
 	var target := interaction_ray.get_collider() as Area3D
 	return target.get_meta(&"lookout_target", &"") if target != null else &""
