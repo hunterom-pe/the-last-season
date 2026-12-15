@@ -1,6 +1,6 @@
 # The Last Season · Technical Implementation Plan
 
-Version 0.6 · December 8, 2026
+Version 0.7 · December 14, 2026
 
 ## Day Zero
 
@@ -59,6 +59,12 @@ Playtest by walking from the tower to the sign, following the marked fork twice,
 Finish the afternoon log and press N, or launch `scenes/night_watch.tscn` directly. The inherited ridge keeps both mugs and the basin sheet. Answering the radio drives a 14-second sky and lighting transition. The procedural sky draws the stars and moon independently of the ground fog. A shaded cab lamp guides the return.
 
 Check that the radio, deck survey and log advance in order, that the moon and stars are visible above the deck, and that the stairs and doorway can be walked in both directions. Waiting leaves the current duty open. R restores evening light and the first call, including during the fade. Run `godot --headless --path . --script res://tests/night_watch.gd` to exercise the objective and lighting states.
+
+## Day Three · Dawn
+
+After the night log, N opens `scenes/dawn.tscn`. F6 provides direct entry with the same two mugs and basin map. The compass on the front rail enables a heading display. World north is −Z and east is +X. The dawn controller checks camera direction, pitch and deck position on each sighting. E confirms east, then the south saddle. The saddle check starts a seven-second transition. The shader and directional light share one western sun direction. Waiting holds the current objective.
+
+Run `godot --headless --path . --script res://tests/dawn.gd`. Check that incorrect bearings, looking down, standing indoors and premature logging cannot advance the sequence. Verify that R restores the compass objective and eastern glow during and after sunrise. In a rendered playthrough, check that the 184° notch is visible and that the disk clears the trees at 270° before writing the log.
 
 ## Subsequent milestones
 

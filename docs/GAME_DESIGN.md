@@ -1,6 +1,6 @@
 # The Last Season · Living Game Design Document
 
-Version 0.6 · December 8, 2026 · First night watch
+Version 0.7 · December 14, 2026 · Day Three dawn
 
 ## Creative foundation
 
@@ -62,6 +62,10 @@ The split pine has a bare, splintered limb opposite its living crown. The revers
 ## The first night watch
 
 The neighboring lookout asks for one last sweep for lights. A warm bulb marks the cab door from the stairs. The stars come out over the south saddle, with a moon just large enough to catch the eye. Norman records how far he can see. The companion lets him work in silence, and the player can stay on the deck after the entry.
+
+## Day Three · First light
+
+A strip of pink above the eastern pines gives Norman a familiar place to start. He checks the rail compass and sights east at 090°. The notch in the south ridge still bears 184°. When he searches for the sun, the disk clears the western peaks, throwing the tower’s shadow east. Let the player turn and take that last bearing in their own time. Norman boxes the second number in the log. The radio stays quiet.
 
 ## Decisions to revisit
 

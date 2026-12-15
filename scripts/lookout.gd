@@ -228,6 +228,35 @@ func _build_survey_station() -> void:
 	_add_target(&"survey", top + Vector3.UP * 0.035, Vector3(0.65, 0.16, 0.34))
 
 
+func build_compass() -> void:
+	var center := Vector3(-1.24, DECK + 1.12, DECK_FRONT - 0.15)
+	var brass := Geometry.material(Color("#c69b54"))
+	var red := Geometry.material(Color("#bd3529"))
+	_box(Vector3(0.40, 0.065, 0.42), center - Vector3.UP * 0.04, timber)
+	var rim := CylinderMesh.new()
+	rim.top_radius = 0.186
+	rim.bottom_radius = 0.19
+	rim.height = 0.045
+	Geometry.mesh(self, rim, center, brass)
+	var face := CylinderMesh.new()
+	face.top_radius = 0.166
+	face.bottom_radius = 0.166
+	face.height = 0.007
+	Geometry.mesh(self, face, center + Vector3.UP * 0.025, paper)
+	for i in 32:
+		var direction := Vector3.FORWARD.rotated(Vector3.UP, -i * TAU / 32.0)
+		var tick := _box(Vector3(0.004, 0.002, 0.012), center + direction * 0.151 + Vector3.UP * 0.03, metal)
+		tick.rotation.y = -i * TAU / 32.0
+		if i % 8 == 0:
+			var letter := _text("NESW"[i / 8], center + direction * 0.113 + Vector3.UP * 0.032, 48, 0.001, Color("#392e22"))
+			letter.rotation.x = -PI / 2.0
+			letter.rotate_object_local(Vector3.BACK, PI)
+	_box(Vector3(0.018, 0.007, 0.085), center + Vector3(0, 0.036, -0.042), red)
+	_box(Vector3(0.018, 0.007, 0.085), center + Vector3(0, 0.036, 0.042), metal)
+	Geometry.cylinder(self, 0.018, 0.018, 0.014, center + Vector3.UP * 0.04, brass)
+	_add_target(&"compass", center + Vector3.UP * 0.04, Vector3(0.46, 0.13, 0.44))
+
+
 func _add_target(id: StringName, at: Vector3, size: Vector3) -> void:
 	var target := Area3D.new()
 	target.name = String(id).capitalize() + "Target"

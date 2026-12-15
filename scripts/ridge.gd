@@ -104,6 +104,11 @@ func _build_vegetation() -> void:
 		var twist := rng.randf_range(0.0, TAU)
 		if has_trail_fork and Trail.clearance(x, z) < width + 2.0:
 			continue
+		# Keep the western skyline visible from the compass in every shift.
+		if x < -3.5 and x > -30.0 and absf(z + 7.7) < width + 0.8:
+			var limit := 7.0 + 0.16 * (-x - 3.5)
+			width *= minf(1.0, limit / height)
+			height = minf(height, limit)
 		# Open the last uphill view from the rock cut to the lookout roof.
 		if z > -5.0 and z < 13.0:
 			var sight_x := lerpf(0.0, -5.0, clampf((z + 8.0) / 20.0, 0.0, 1.0))
@@ -168,6 +173,11 @@ func _build_distance() -> void:
 				var profile := pow(sin(depth * PI), 1.3)
 				var ridge := 28.0 + 11.0 * sin(angle * 5.0 + band * 1.7)
 				ridge += 8.2 * sin(angle * 9.0 + band * 2.4) + 4.7 * cos(angle * 17.0 + band)
+				# Give the sighted saddle a distinct notch from the tower's south rail.
+				var sight := Vector2(sin(angle) * radius + 1.24, -cos(angle) * radius + 7.7)
+				var bearing := atan2(-sight.x, sight.y)
+				var from_saddle := absf(bearing - deg_to_rad(4.0))
+				ridge *= lerpf(0.52, 1.0, smoothstep(0.0, 0.13, from_saddle))
 				var y := -11.0 + profile * ridge * (1.0 + 0.28 * band)
 				surface.add_vertex(Vector3(sin(angle) * radius, y, -cos(angle) * radius))
 		_index_grid(surface, 97, 17)

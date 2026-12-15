@@ -10,6 +10,8 @@ New Mexico, 1989. Norman returns for one last season as a Forest Service lookout
 
 After logging the district line, press **N** for the first night watch. To test it directly, open `scenes/night_watch.tscn` and press **F6**. Use **E** at the radio, look up from the south deck as the stars appear, use the survey plate, then write the night log.
 
+Press **N** after the night log to rest until dawn, or open `scenes/dawn.tscn` and press **F6**. Step onto the front deck and check the brass compass beside the South Ridge plate with **E**. Look up and use the heading at the top right to sight east and then the saddle. Press **E** at each prompt. Find the sun, take its bearing and return to the log.
+
 A workspace-local copy of Godot 4.6.3 Standard was used for validation. From this project directory, run it with:
 
 ```sh
@@ -27,7 +29,7 @@ The project uses the Compatibility renderer and has no asset downloads or add-on
 | Mouse | Look |
 | Shift | Move faster |
 | E | Use the object in the interaction prompt |
-| N | Begin the next day when prompted |
+| N | Begin the next shift when prompted |
 | R | Restart the current day while the mouse is captured |
 | Escape | Release the mouse |
 

@@ -136,8 +136,46 @@ const NIGHT_WATCH := [
 	},
 	{
 		"objective": "Watch logged. The ridge is quiet.",
+		"next": "N   Rest until first light",
 		"action": "",
 		"note": "Night log\nSouth line clear to the saddle. Radio checked.",
+	},
+]
+
+const DAWN := [
+	{
+		"target": &"compass",
+		"objective": "Check the compass on the front rail.",
+		"action": "Check the needle",
+	},
+	{
+		"target": &"east",
+		"objective": "Face east (090°) on the front deck.",
+		"action": "Check the eastern skyline",
+		"note": "Norman\nNeedle’s steady. First light usually catches the pines to my left when I face south.",
+	},
+	{
+		"target": &"saddle",
+		"objective": "Sight the south saddle (184°) from the deck.",
+		"action": "Take the saddle bearing",
+		"note": "Norman\nThere’s the pink coming up over the east ridge. Give it a minute.",
+	},
+	{
+		"target": &"sunrise",
+		"objective": "Find the sun from the front deck.",
+		"action": "Read the sun’s bearing",
+		"note": "Norman\nOne eighty-four. Same gap between the peaks.\n\nI ought to see the sun by now.",
+	},
+	{
+		"target": &"log",
+		"objective": "Write the bearings in the desk log.",
+		"action": "Enter the morning bearings",
+		"note": "Norman\nTwo seventy. That’s where I watched it go down.",
+	},
+	{
+		"objective": "Morning bearings logged.",
+		"action": "",
+		"note": "Lookout log\nSouth saddle 184°. Sunrise 270°. Drew a box around the second number.",
 	},
 ]
 
@@ -146,7 +184,7 @@ var index := 0
 
 
 func _init(day: int) -> void:
-	steps = [DAY_ZERO, DAY_ONE, DAY_TWO, TRAIL_ROUND, NIGHT_WATCH][day]
+	steps = [DAY_ZERO, DAY_ONE, DAY_TWO, TRAIL_ROUND, NIGHT_WATCH, DAWN][day]
 
 
 func current() -> Dictionary:

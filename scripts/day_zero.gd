@@ -6,10 +6,11 @@ const DAY_ONE_SCENE := "res://scenes/day_one.tscn"
 const DAY_TWO_SCENE := "res://scenes/day_two.tscn"
 const TRAIL_SCENE := "res://scenes/trail_round.tscn"
 const NIGHT_SCENE := "res://scenes/night_watch.tscn"
+const DAWN_SCENE := "res://scenes/dawn.tscn"
 const Ridge = preload("res://scripts/ridge.gd")
 const LookoutShift = preload("res://scripts/lookout_shift.gd")
 
-@export_enum("Day Zero", "Day One", "Day Two", "Day Two afternoon", "First night watch") var day := 0
+@export_enum("Day Zero", "Day One", "Day Two", "Day Two afternoon", "First night watch", "Day Three dawn") var day := 0
 
 @onready var player = $Player
 @onready var hud = $ArrivalHUD
@@ -44,6 +45,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().change_scene_to_file(TRAIL_SCENE)
 	elif day == 3 and shift.is_complete():
 		get_tree().change_scene_to_file(NIGHT_SCENE)
+	elif day == 4 and shift.is_complete():
+		get_tree().change_scene_to_file(DAWN_SCENE)
 
 
 func _physics_process(_delta: float) -> void:
